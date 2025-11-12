@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Lista de Livros{% endblock %}
+{% block content %}
+
+<h2 class="mb-4 text-center fw-bold text-primary">Catálogo de Livros</h2>
+
+{% if livros %}
+<div class="table-responsive shadow-sm rounded">
+  <table class="table table-hover align-middle">
+    <thead class="table-primary">
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Gênero</th>
+        <th>Status</th>
+        <th class="text-center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for livro in livros %}
+      <tr>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.autor }}</td>
+        <td>{{ livro.genero }}</td>
+        <td>
+          {% if livro.status == "disponível" %}
+          <span class="badge bg-success">Disponível</span>
+          {% else %}
+          <span class="badge bg-warning text-dark">Emprestado</span>
+          {% endif %}
+        </td>
+        <td class="text-center">
+          <a href="{% url 'excluir' livro.id %}" class="btn btn-sm btn-outline-danger">
+            Excluir
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info text-center shadow-sm">
+  Nenhum livro cadastrado ainda. Clique em “Adicionar Livro” para começar!
+</div>
+{% endif %}
+
+{% endblock %}
